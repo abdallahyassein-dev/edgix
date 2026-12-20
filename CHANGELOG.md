@@ -1,0 +1,22 @@
+## 0.1.0
+
+Initial public release of **Edgix** — an on-device, privacy-first adaptive UX engine for Flutter powered by Discounted LinUCB.
+
+### Highlights
+- **Pure-Dart Discounted LinUCB Core (`package:edgix/edgix_core.dart`):**
+  - Zero external runtime dependencies and zero Flutter imports in `core/`, `math/`, `models/`, and `storage/`.
+  - `MatrixOps`: flat 1D `Float64List` linear algebra with $O(d^2)$ in-place Discounted Sherman-Morrison updates, upper-triangle symmetry preservation, diagonal cap (`<= 1 / lambda`), and runtime `NaN`/`Infinity`/dimension guards.
+  - `LinUcbPolicy` (`BanditPolicy`): decoupled UCB scoring with pre-allocated scratch buffers, configurable `alpha`, `lambda`, `gamma` (default `0.95`), Warm Priors (`initialBiasPrior`), and stable cold-start tie-breaking.
+  - `EpsilonGreedyExplorer` (UX-safe single-item exploration swap) and `RewardCalculator` (fast-tap positive rewards, mild ignore penalties, and `quick_back` negative rewards).
+  - `EdgixEngine`: orchestrates per-slot policies, Shadow Warm-Up (`minSessionsBeforeReorder`), `pinnedIds`, `EdgixMode.staticControl` A/B passthrough, and synchronous `ranking_latency_ms` timing.
+- **Automatic On-Device Context & Feature Encoding:**
+  - `UserContext`, `TimeOfDayBucket`, `EdgixContextTracker`, `EdgixNavigationObserver` (with automatic URL query/fragment sanitization), `EdgixScrollTracker`, and compact 12-dim `Float64List` `ContextFeatureEncoder` (cyclical hour & day-of-week + deterministic FNV-1a screen hashing).
+- **Local Persistence & Security Hardening:**
+  - `StorageAdapter` contract, `InMemoryStorageAdapter`, and crash-safe atomic `LocalFileStorageAdapter` with `maxEventsPerSlot`, `maxFileSizeBytes` (5 MiB OOM guard), corruption recovery, and optional `encrypt`/`decrypt` hooks.
+- **Flutter UI Widgets (`package:edgix/edgix.dart`, `widgets.dart` only):**
+  - `EdgixSlot` & `EdgixItem`: session-locked ordering (no mid-session layout shifts), async backend candidate support, optional `AnimatedSwitcher` transitions (respecting OS reduced-motion), custom `layoutBuilder`, and passive Auto-Telemetry (`Time-to-Tap`, bypassed ignores, `quick_back`).
+  - `EdgixDebugOverlay`: Material-free live diagnostic panel for model weights ($\theta$), Top-3 Hit Rate (Static vs. Adaptive), Quick-Backs, and average latency.
+- **Privacy-Safe A/B Evaluation Hooks:**
+  - `EdgixMode`, deterministic FNV-1a `assignEdgixMode(userId)` (zero PII), `EdgixTelemetryEvent` (`card_clicked`, `quick_back`, `ranking_latency_ms`), and `QuickBackDetector`.
+- **Interactive Example App (`example/`):**
+  - Progressive 3-level demo: Minimal 2×2 Quickstart Grid, realistic Delivery Super-App (2 independent slots + sponsored pinned partner), and Advanced A/B & Debug Lab.

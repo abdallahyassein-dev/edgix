@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Environment & secrets
+.env
+.env.*
+
+# IDE / Editor
+.idea/
+.vscode/
+*.iml
+
+# Flutter / Dart build artifacts
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/coverage/
+
+# Local AI / agent instruction folders & private study notes
+.agent/
+.agent_instruction/
+learning_curve/
+adaptive_ux_sdk/
+*.pdf

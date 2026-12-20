@@ -1,0 +1,19 @@
+# Exclude non-package repository files from pub.dev archive
+.github/
+.idea/
+.vscode/
+.DS_Store
+.env*
+.agent/
+.agent_instruction/
+*.iml
+*.pdf
+learning_curve/
+CONTRIBUTING.md
+build/
+.dart_tool/
+coverage/
+example/build/
+example/.dart_tool/
+example/ios/Pods/
+example/macos/Pods/
