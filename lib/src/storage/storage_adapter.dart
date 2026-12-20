@@ -1,6 +1,9 @@
 import '../models/arm_model_state.dart';
 import '../models/interaction_event.dart';
 
+/// Optional transformation hook for encrypting persisted payloads at rest.
+typedef StoragePayloadTransform = String Function(String payload);
+
 /// Abstract persistence contract for storing on-device telemetry events,
 /// Contextual Bandit model matrices/weights, and session guardrail counters
 /// strictly on the user's device.

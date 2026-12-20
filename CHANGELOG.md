@@ -1,3 +1,10 @@
+## 0.1.1
+
+- **Full Web & Wasm Support + Persistent Web Storage (`WebLocalStorageAdapter`):**
+  - Added zero-dependency `WebLocalStorageAdapter` backed by browser `window.localStorage` via `dart:js_interop` (works on both Flutter Web JS and WebAssembly / Wasm, persisting learned state across page reloads with payload size guards, corruption recovery, and optional `encrypt`/`decrypt` hooks).
+  - Added conditional exports (`dart.library.io` / `dart.library.js_interop`) so `edgix` compiles cleanly across all 6 Flutter platforms (**Android, iOS, Linux, macOS, Web, Windows**) including Wasm.
+- **Flutter 3.47+ Compatibility:** Removed `package:flutter/material.dart` from SDK tests (100% `widgets.dart` across both `lib/` and `test/`) and cleaned up CI analysis across the root package and `example/`.
+
 ## 0.1.0
 
 Initial public release of **Edgix** — an on-device, privacy-first adaptive UX engine for Flutter powered by Discounted LinUCB.

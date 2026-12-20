@@ -346,9 +346,10 @@ lib/
     │   ├── interaction_event.dart        # Serializable local telemetry record
     │   └── user_context.dart             # Immutable on-device context snapshot
     ├── storage/
-    │   ├── storage_adapter.dart          # Persistence contract (events, arm states, session counters)
-    │   ├── in_memory_storage_adapter.dart# Fast RAM adapter for tests and offline simulations
-    │   └── local_file_storage_adapter.dart# Atomic crash-safe file persistence + OOM & encryption hooks
+    │   ├── storage_adapter.dart            # Persistence contract (events, arm states, session counters)
+    │   ├── in_memory_storage_adapter.dart  # Fast RAM adapter for tests and offline simulations
+    │   ├── local_file_storage_adapter.dart # Native atomic file persistence + OOM & encryption hooks
+    │   └── web_local_storage_adapter.dart  # Zero-dependency browser localStorage persistence (JS & Wasm)
     └── ui/                               # widgets.dart ONLY (no material.dart or cupertino.dart)
         ├── edgix_slot.dart               # Session-locked adaptive layout slot + Auto-Telemetry
         ├── edgix_item.dart               # Candidate (id, widget) wrapper
@@ -399,7 +400,8 @@ lib/
 - **What is stored locally:** Only per-slot interaction history (capped by `maxEventsPerSlot`, default `500`), session counters, and fixed-size per-arm LinUCB matrices ($A^{-1}$ and $b$: ~2 KB per item regardless of app lifetime).
 - **Zero PII & zero network calls:** `edgix` makes zero HTTP/socket calls and never stores or logs raw user IDs. `EdgixNavigationObserver` strips URL query parameters (`?...`) and fragments (`#...`) automatically.
 - **User Logout / Reset:** Call `await engine.resetAll()` on user logout (or `await engine.resetSlot('home_quick_actions')` for a single slot) to wipe local state cleanly.
-- **Custom Storage & Encryption-at-Rest:** Implement `StorageAdapter` to back `edgix` with SQLite/ObjectBox/Hive, or pass custom `encrypt` / `decrypt` hooks directly to `LocalFileStorageAdapter`.
+- **Web & Wasm Persistence (`WebLocalStorageAdapter`):** On Flutter Web (both JS and WebAssembly), pass `storage: WebLocalStorageAdapter()` to `EdgixEngine` to persist learned state across page reloads in `window.localStorage` with zero external dependencies (falls back gracefully in Private Mode / quota limits).
+- **Custom Storage & Encryption-at-Rest:** Implement `StorageAdapter` to back `edgix` with SQLite/ObjectBox/Hive, or pass custom `encrypt` / `decrypt` hooks directly to `LocalFileStorageAdapter` or `WebLocalStorageAdapter`.
 
 ---
 

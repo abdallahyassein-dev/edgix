@@ -22,3 +22,4 @@ export 'src/models/user_context.dart';
 export 'src/storage/in_memory_storage_adapter.dart';
 export 'src/storage/local_file_storage_adapter.dart';
 export 'src/storage/storage_adapter.dart';
+export 'src/storage/web_local_storage_adapter.dart';
