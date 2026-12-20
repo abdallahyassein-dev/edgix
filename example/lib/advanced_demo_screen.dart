@@ -1,4 +1,5 @@
 import 'package:edgix/edgix.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Interactive demo personas simulating real-world user routines.

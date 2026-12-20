@@ -1,5 +1,5 @@
 import 'package:edgix/edgix.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -188,12 +188,21 @@ void main() {
         );
 
         await tester.pumpWidget(
-          MaterialApp(
+          WidgetsApp(
+            color: const Color(0xFFFFFFFF),
             navigatorObservers: [observer],
             initialRoute: '/home',
+            pageRouteBuilder:
+                <T>(RouteSettings settings, WidgetBuilder builder) {
+                  return PageRouteBuilder<T>(
+                    settings: settings,
+                    pageBuilder: (context, _, _) => builder(context),
+                  );
+                },
             routes: {
-              '/home': (_) => const Scaffold(body: Text('Home')),
-              '/offers': (_) => const Scaffold(body: Text('Offers')),
+              '/': (_) => const Text('Root'),
+              '/home': (_) => const Text('Home'),
+              '/offers': (_) => const Text('Offers'),
             },
           ),
         );

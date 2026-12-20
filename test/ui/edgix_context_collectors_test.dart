@@ -1,5 +1,5 @@
 import 'package:edgix/edgix.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -11,13 +11,21 @@ void main() {
         final observer = EdgixNavigationObserver(tracker: tracker);
 
         await tester.pumpWidget(
-          MaterialApp(
+          WidgetsApp(
+            color: const Color(0xFFFFFFFF),
             navigatorObservers: [observer],
             initialRoute: '/home',
-            routes: {
-              '/home': (_) => const Scaffold(body: Text('Home')),
-              '/wallet': (_) => const Scaffold(body: Text('Wallet')),
-              '/offers': (_) => const Scaffold(body: Text('Offers')),
+            onGenerateInitialRoutes: (initialRoute) => [
+              PageRouteBuilder<void>(
+                settings: RouteSettings(name: initialRoute),
+                pageBuilder: (_, _, _) => Text(initialRoute),
+              ),
+            ],
+            onGenerateRoute: (settings) {
+              return PageRouteBuilder<void>(
+                settings: settings,
+                pageBuilder: (_, _, _) => Text(settings.name ?? ''),
+              );
             },
           ),
         );
@@ -55,13 +63,14 @@ void main() {
         final observer = EdgixNavigationObserver(tracker: tracker);
 
         await tester.pumpWidget(
-          MaterialApp(
+          WidgetsApp(
+            color: const Color(0xFFFFFFFF),
             navigatorObservers: [observer],
             initialRoute: '/home',
             onGenerateRoute: (settings) {
-              return MaterialPageRoute<void>(
+              return PageRouteBuilder<void>(
                 settings: settings,
-                builder: (_) => const Scaffold(body: Text('Route')),
+                pageBuilder: (_, _, _) => const Text('Route'),
               );
             },
           ),
@@ -90,16 +99,15 @@ void main() {
         }
 
         await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: EdgixScrollTracker(
-                tracker: tracker,
-                nowProvider: nextClock,
-                child: ListView.builder(
-                  itemCount: 50,
-                  itemBuilder: (_, index) =>
-                      SizedBox(height: 80, child: Text('Item $index')),
-                ),
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: EdgixScrollTracker(
+              tracker: tracker,
+              nowProvider: nextClock,
+              child: ListView.builder(
+                itemCount: 50,
+                itemBuilder: (_, index) =>
+                    SizedBox(height: 80, child: Text('Item $index')),
               ),
             ),
           ),

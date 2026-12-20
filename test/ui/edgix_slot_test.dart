@@ -1,6 +1,10 @@
 import 'package:edgix/edgix.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+Widget _testHost(Widget child) {
+  return Directionality(textDirection: TextDirection.ltr, child: child);
+}
 
 void main() {
   group('EdgixSlot (T-09, T-10, T-11)', () {
@@ -30,20 +34,18 @@ void main() {
         }
 
         await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: EdgixSlot(
-                slotId: 'home_quick_actions',
-                context: ctx,
-                engine: engine,
-                pinnedIds: const ['wallet'],
-                candidates: const [
-                  EdgixItem(id: 'wallet', widget: Text('Wallet')),
-                  EdgixItem(id: 'expenses', widget: Text('Expenses')),
-                  EdgixItem(id: 'offers', widget: Text('Offers')),
-                  EdgixItem(id: 'coffee', widget: Text('Order Coffee')),
-                ],
-              ),
+          _testHost(
+            EdgixSlot(
+              slotId: 'home_quick_actions',
+              context: ctx,
+              engine: engine,
+              pinnedIds: const ['wallet'],
+              candidates: const [
+                EdgixItem(id: 'wallet', widget: Text('Wallet')),
+                EdgixItem(id: 'expenses', widget: Text('Expenses')),
+                EdgixItem(id: 'offers', widget: Text('Offers')),
+                EdgixItem(id: 'coffee', widget: Text('Order Coffee')),
+              ],
             ),
           ),
         );
@@ -78,29 +80,27 @@ void main() {
         await engine.initialize();
 
         Widget buildSlot(Key slotKey, UserContext ctx) {
-          return MaterialApp(
-            home: Scaffold(
-              body: EdgixSlot(
-                key: slotKey,
-                slotId: 'home_slot',
-                context: ctx,
-                engine: engine,
-                nowProvider: () => fakeNow,
-                candidates: const [
-                  EdgixItem(
-                    id: 'expenses',
-                    widget: SizedBox(height: 48, child: Text('Expenses')),
-                  ),
-                  EdgixItem(
-                    id: 'offers',
-                    widget: SizedBox(height: 48, child: Text('Offers')),
-                  ),
-                  EdgixItem(
-                    id: 'coffee',
-                    widget: SizedBox(height: 48, child: Text('Order Coffee')),
-                  ),
-                ],
-              ),
+          return _testHost(
+            EdgixSlot(
+              key: slotKey,
+              slotId: 'home_slot',
+              context: ctx,
+              engine: engine,
+              nowProvider: () => fakeNow,
+              candidates: const [
+                EdgixItem(
+                  id: 'expenses',
+                  widget: SizedBox(height: 48, child: Text('Expenses')),
+                ),
+                EdgixItem(
+                  id: 'offers',
+                  widget: SizedBox(height: 48, child: Text('Offers')),
+                ),
+                EdgixItem(
+                  id: 'coffee',
+                  widget: SizedBox(height: 48, child: Text('Order Coffee')),
+                ),
+              ],
             ),
           );
         }
@@ -169,34 +169,35 @@ void main() {
         final detector = QuickBackDetector();
 
         await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: EdgixSlot(
-                slotId: 'auto_slot',
-                context: UserContext.autoDetect(now: fakeNow),
-                engine: engine,
-                quickBackDetector: detector,
-                pinnedIds: const ['wallet'],
-                nowProvider: () => fakeNow,
-                onInteraction: (id, ms) => manualCallbacks.add((id, ms)),
-                candidates: [
-                  const EdgixItem(
-                    id: 'wallet',
-                    widget: SizedBox(height: 48, child: Text('Wallet')),
-                  ),
-                  const EdgixItem(
-                    id: 'expenses',
-                    widget: SizedBox(height: 48, child: Text('Expenses')),
-                  ),
-                  EdgixItem(
-                    id: 'coffee',
-                    widget: ElevatedButton(
-                      onPressed: () => childButtonPressed = true,
-                      child: const Text('Order Coffee'),
+          _testHost(
+            EdgixSlot(
+              slotId: 'auto_slot',
+              context: UserContext.autoDetect(now: fakeNow),
+              engine: engine,
+              quickBackDetector: detector,
+              pinnedIds: const ['wallet'],
+              nowProvider: () => fakeNow,
+              onInteraction: (id, ms) => manualCallbacks.add((id, ms)),
+              candidates: [
+                const EdgixItem(
+                  id: 'wallet',
+                  widget: SizedBox(height: 48, child: Text('Wallet')),
+                ),
+                const EdgixItem(
+                  id: 'expenses',
+                  widget: SizedBox(height: 48, child: Text('Expenses')),
+                ),
+                EdgixItem(
+                  id: 'coffee',
+                  widget: GestureDetector(
+                    onTap: () => childButtonPressed = true,
+                    child: const SizedBox(
+                      height: 48,
+                      child: Text('Order Coffee'),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         );
@@ -223,7 +224,7 @@ void main() {
 
         // Unmount slot (user leaves screen) -> bypassed non-pinned item 'expenses'
         // gets an automatic ignore event, while pinned 'wallet' does NOT!
-        await tester.pumpWidget(const MaterialApp(home: SizedBox.shrink()));
+        await tester.pumpWidget(_testHost(const SizedBox.shrink()));
         await tester.pumpAndSettle();
 
         final storedEvents = await engine.storage.getEvents('auto_slot');
@@ -241,17 +242,15 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: EdgixSlot(
-              slotId: 'row_slot',
-              context: UserContext.autoDetect(),
-              layoutBuilder: (_, children) => Row(children: children),
-              candidates: const [
-                EdgixItem(id: 'a', widget: Text('Card A')),
-                EdgixItem(id: 'b', widget: Text('Card B')),
-              ],
-            ),
+        _testHost(
+          EdgixSlot(
+            slotId: 'row_slot',
+            context: UserContext.autoDetect(),
+            layoutBuilder: (_, children) => Row(children: children),
+            candidates: const [
+              EdgixItem(id: 'a', widget: Text('Card A')),
+              EdgixItem(id: 'b', widget: Text('Card B')),
+            ],
           ),
         ),
       );
@@ -267,17 +266,15 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: EdgixSlot(
-              slotId: 'no_anim_slot',
-              context: UserContext.autoDetect(),
-              enableTransitions: false,
-              candidates: const [
-                EdgixItem(id: 'a', widget: Text('Card A')),
-                EdgixItem(id: 'b', widget: Text('Card B')),
-              ],
-            ),
+        _testHost(
+          EdgixSlot(
+            slotId: 'no_anim_slot',
+            context: UserContext.autoDetect(),
+            enableTransitions: false,
+            candidates: const [
+              EdgixItem(id: 'a', widget: Text('Card A')),
+              EdgixItem(id: 'b', widget: Text('Card B')),
+            ],
           ),
         ),
       );
@@ -315,15 +312,13 @@ void main() {
 
         // Frame 1: backend still loading -> candidates is empty
         await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: EdgixSlot(
-                key: const ValueKey('async'),
-                slotId: 'async_slot',
-                context: ctx,
-                engine: engine,
-                candidates: const [],
-              ),
+          _testHost(
+            EdgixSlot(
+              key: const ValueKey('async'),
+              slotId: 'async_slot',
+              context: ctx,
+              engine: engine,
+              candidates: const [],
             ),
           ),
         );
@@ -331,19 +326,17 @@ void main() {
 
         // Frame 2: backend responds with items -> ranks once and promotes 'coffee'
         await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: EdgixSlot(
-                key: const ValueKey('async'),
-                slotId: 'async_slot',
-                context: ctx,
-                engine: engine,
-                candidates: const [
-                  EdgixItem(id: 'expenses', widget: Text('Expenses')),
-                  EdgixItem(id: 'offers', widget: Text('Offers')),
-                  EdgixItem(id: 'coffee', widget: Text('Order Coffee')),
-                ],
-              ),
+          _testHost(
+            EdgixSlot(
+              key: const ValueKey('async'),
+              slotId: 'async_slot',
+              context: ctx,
+              engine: engine,
+              candidates: const [
+                EdgixItem(id: 'expenses', widget: Text('Expenses')),
+                EdgixItem(id: 'offers', widget: Text('Offers')),
+                EdgixItem(id: 'coffee', widget: Text('Order Coffee')),
+              ],
             ),
           ),
         );
