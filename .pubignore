@@ -17,3 +17,6 @@ example/build/
 example/.dart_tool/
 example/ios/Pods/
 example/macos/Pods/
+doc/assets/
+code.png
+edgix.mp4

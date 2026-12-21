@@ -7,7 +7,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/abdallahyassein-dev/edgix/blob/main/LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero%20external-brightgreen.svg)](https://pub.dev/packages/edgix)
 
-<!-- TODO: Add 60-second demo GIF/video here after recording -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/abdallahyassein-dev/edgix/main/doc/assets/edgix_demo.gif" alt="Edgix on-device adaptive UI demo" width="300" />
+</p>
 
 **Edgix** dynamically ranks home-screen cards, quick actions, categories, and shortcuts **directly on the user's device**—with zero servers, zero GPUs, zero external runtime dependencies, and zero PII leaving the phone.
 
