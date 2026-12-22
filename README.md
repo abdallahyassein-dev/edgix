@@ -75,7 +75,7 @@ Or add it directly to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  edgix: ^0.1.0
+  edgix: ^0.1.2
 ```
 
 Import the package:
@@ -88,6 +88,14 @@ For headless / pure-Dart usage without Flutter widgets:
 
 ```dart
 import 'package:edgix/edgix_core.dart';
+```
+
+### AI Coding Agent Skills
+
+`edgix` ships official [Dart Package Skills](https://dart.dev/ai/package-skills) (`skills/edgix-adaptive-ui/SKILL.md`) so AI coding agents (Antigravity, Cursor, Claude Code, Gemini CLI, GitHub Copilot) automatically integrate `EdgixSlot`, `EdgixEngine`, platform-safe storage, and guardrails accurately:
+
+```bash
+dart run skills@ get
 ```
 
 ---

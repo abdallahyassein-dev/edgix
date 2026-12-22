@@ -1,3 +1,8 @@
+## 0.1.2
+
+- **Dart Package Skills (`skills/edgix-adaptive-ui`):** Bundled official [Agent Skills](https://dart.dev/ai/package-skills) (`SKILL.md` + `references/api-reference.md`) so AI coding agents can discover and integrate `edgix` cleanly via `dart run skills@ get`.
+- **Documentation:** Added live demo GIF to `README.md` and documented `dart run skills@ get` integration.
+
 ## 0.1.1
 
 - **Full Web & Wasm Support + Persistent Web Storage (`WebLocalStorageAdapter`):**
