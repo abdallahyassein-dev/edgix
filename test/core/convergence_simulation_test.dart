@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('T-08: 1,000-Session Convergence, Non-Stationarity & Performance', () {
-    test('converges over 1,000 sessions, beats staticControl on Top-3 Hit Rate, and stays < 10ms', () async {
+    test(
+        'converges over 1,000 sessions, beats staticControl on Top-3 Hit Rate, and stays < 10ms',
+        () async {
       final rng = math.Random(2026);
       final adaptiveLatencies = <double>[];
 
@@ -176,7 +178,9 @@ void main() {
       await staticEngine.dispose();
     });
 
-    test('Discounted LinUCB adapts cleanly to a mid-journey habit shift across 1,000 sessions', () async {
+    test(
+        'Discounted LinUCB adapts cleanly to a mid-journey habit shift across 1,000 sessions',
+        () async {
       var simTime = DateTime(2026, 12, 1, 8);
       final engine = EdgixEngine(
         config: const EdgixConfig(
@@ -244,7 +248,9 @@ void main() {
       await engine.dispose();
     });
 
-    test('completes 1,000 full encode + rank + update cycles (10 arms, d=12) well under 2s total', () async {
+    test(
+        'completes 1,000 full encode + rank + update cycles (10 arms, d=12) well under 2s total',
+        () async {
       final now = DateTime(2026, 12, 18, 9);
       final engine = EdgixEngine(
         config: const EdgixConfig(

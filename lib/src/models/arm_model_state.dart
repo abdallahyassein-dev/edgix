@@ -19,18 +19,18 @@ class ArmModelState {
     required List<double> bVector,
     this.pullCount = 0,
     required this.updatedAt,
-  }) : assert(dimension > 0, 'dimension must be positive'),
-       assert(
-         aInverse.length == dimension * dimension,
-         'aInverse must have length dimension * dimension',
-       ),
-       assert(
-         bVector.length == dimension,
-         'bVector must have length dimension',
-       ),
-       assert(pullCount >= 0, 'pullCount must be non-negative'),
-       aInverse = Float64List.fromList(aInverse).asUnmodifiableView(),
-       bVector = Float64List.fromList(bVector).asUnmodifiableView();
+  })  : assert(dimension > 0, 'dimension must be positive'),
+        assert(
+          aInverse.length == dimension * dimension,
+          'aInverse must have length dimension * dimension',
+        ),
+        assert(
+          bVector.length == dimension,
+          'bVector must have length dimension',
+        ),
+        assert(pullCount >= 0, 'pullCount must be non-negative'),
+        aInverse = Float64List.fromList(aInverse).asUnmodifiableView(),
+        bVector = Float64List.fromList(bVector).asUnmodifiableView();
 
   /// Creates a cold-start [ArmModelState] with
   /// $A^{-1} = \frac{1}{\lambda} I_d$ and $b = [\text{initialBiasPrior}, 0, \dots, 0]$.
@@ -180,14 +180,14 @@ class ArmModelState {
 
   @override
   int get hashCode => Object.hash(
-    slotId,
-    itemId,
-    dimension,
-    pullCount,
-    updatedAt,
-    Object.hashAll(aInverse),
-    Object.hashAll(bVector),
-  );
+        slotId,
+        itemId,
+        dimension,
+        pullCount,
+        updatedAt,
+        Object.hashAll(aInverse),
+        Object.hashAll(bVector),
+      );
 
   @override
   String toString() {

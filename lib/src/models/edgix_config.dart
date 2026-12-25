@@ -13,24 +13,24 @@ class EdgixConfig {
     this.quickBackThresholdMs = 3000,
     this.enableAutoTelemetry = true,
     this.onTelemetryEvent,
-  }) : assert(
-         explorationRate >= 0.0 && explorationRate <= 1.0,
-         'explorationRate must be between 0.0 and 1.0',
-       ),
-       assert(linUcbAlpha >= 0.0, 'linUcbAlpha must be non-negative'),
-       assert(linUcbLambda > 0.0, 'linUcbLambda must be strictly positive'),
-       assert(
-         discountGamma > 0.0 && discountGamma <= 1.0,
-         'discountGamma must be in (0.0, 1.0]',
-       ),
-       assert(
-         minSessionsBeforeReorder >= 0,
-         'minSessionsBeforeReorder must be non-negative',
-       ),
-       assert(
-         quickBackThresholdMs > 0,
-         'quickBackThresholdMs must be strictly positive',
-       );
+  })  : assert(
+          explorationRate >= 0.0 && explorationRate <= 1.0,
+          'explorationRate must be between 0.0 and 1.0',
+        ),
+        assert(linUcbAlpha >= 0.0, 'linUcbAlpha must be non-negative'),
+        assert(linUcbLambda > 0.0, 'linUcbLambda must be strictly positive'),
+        assert(
+          discountGamma > 0.0 && discountGamma <= 1.0,
+          'discountGamma must be in (0.0, 1.0]',
+        ),
+        assert(
+          minSessionsBeforeReorder >= 0,
+          'minSessionsBeforeReorder must be non-negative',
+        ),
+        assert(
+          quickBackThresholdMs > 0,
+          'quickBackThresholdMs must be strictly positive',
+        );
 
   /// Experiment execution mode (`adaptive` vs `staticControl`).
   ///

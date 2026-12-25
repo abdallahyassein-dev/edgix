@@ -15,24 +15,24 @@ class RewardCalculator {
     this.slowTapThresholdMs = 10000,
     this.ignorePenalty = -0.15,
     this.undoOrBackPenalty = -0.50,
-  }) : assert(
-         maxTapReward >= minTapReward,
-         'maxTapReward must be >= minTapReward',
-       ),
-       assert(minTapReward >= 0.0, 'minTapReward must be non-negative'),
-       assert(
-         fastTapThresholdMs >= 0,
-         'fastTapThresholdMs must be non-negative',
-       ),
-       assert(
-         slowTapThresholdMs > fastTapThresholdMs,
-         'slowTapThresholdMs must be > fastTapThresholdMs',
-       ),
-       assert(ignorePenalty <= 0.0, 'ignorePenalty must be non-positive'),
-       assert(
-         undoOrBackPenalty <= 0.0,
-         'undoOrBackPenalty must be non-positive',
-       );
+  })  : assert(
+          maxTapReward >= minTapReward,
+          'maxTapReward must be >= minTapReward',
+        ),
+        assert(minTapReward >= 0.0, 'minTapReward must be non-negative'),
+        assert(
+          fastTapThresholdMs >= 0,
+          'fastTapThresholdMs must be non-negative',
+        ),
+        assert(
+          slowTapThresholdMs > fastTapThresholdMs,
+          'slowTapThresholdMs must be > fastTapThresholdMs',
+        ),
+        assert(ignorePenalty <= 0.0, 'ignorePenalty must be non-positive'),
+        assert(
+          undoOrBackPenalty <= 0.0,
+          'undoOrBackPenalty must be non-positive',
+        );
 
   /// Reward for an immediate, decisive tap (`<= fastTapThresholdMs`).
   final double maxTapReward;
@@ -61,8 +61,7 @@ class RewardCalculator {
     if (timeToTapMs >= slowTapThresholdMs) {
       return minTapReward;
     }
-    final progress =
-        (timeToTapMs - fastTapThresholdMs) /
+    final progress = (timeToTapMs - fastTapThresholdMs) /
         (slowTapThresholdMs - fastTapThresholdMs);
     return maxTapReward - (progress * (maxTapReward - minTapReward));
   }

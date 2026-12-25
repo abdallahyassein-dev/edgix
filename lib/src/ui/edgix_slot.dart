@@ -144,9 +144,8 @@ class _EdgixSlotState extends State<EdgixSlot> {
     _tappedIds.clear();
     _highestTappedPosition = null;
     _hasRankedForSession = false;
-    _lockedOrder = widget.candidates
-        .map((item) => item.id)
-        .toList(growable: false);
+    _lockedOrder =
+        widget.candidates.map((item) => item.id).toList(growable: false);
 
     final engine = _activeEngine;
     if (engine != null) {
@@ -164,9 +163,8 @@ class _EdgixSlotState extends State<EdgixSlot> {
     }
     _hasRankedForSession = true;
 
-    final candidateIds = widget.candidates
-        .map((c) => c.id)
-        .toList(growable: false);
+    final candidateIds =
+        widget.candidates.map((c) => c.id).toList(growable: false);
     final ranked = await engine.rankSlot(
       slotId: widget.slotId,
       contextVector: vec,
@@ -371,8 +369,7 @@ class _EdgixSlotState extends State<EdgixSlot> {
 
     final osDisablesAnimations =
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final shouldAnimate =
-        widget.enableTransitions &&
+    final shouldAnimate = widget.enableTransitions &&
         widget.transitionDuration > Duration.zero &&
         !osDisablesAnimations;
 

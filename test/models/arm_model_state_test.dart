@@ -24,7 +24,9 @@ void main() {
       expect(state.bVector, equals(const [0.0, 0.0, 0.0]));
     });
 
-    test('initial() scales diagonal by 1/lambda, supports Warm Prior & Float64List', () {
+    test(
+        'initial() scales diagonal by 1/lambda, supports Warm Prior & Float64List',
+        () {
       final now = DateTime(2026, 12, 17, 13);
       final regularized = ArmModelState.initial(
         slotId: 'home_quick_actions',
@@ -116,17 +118,16 @@ void main() {
     });
 
     test('round-trips cleanly through toJson and fromJson', () {
-      final initial =
-          ArmModelState.initial(
-            slotId: 'home_quick_actions',
-            itemId: 'offers',
-            dimension: 2,
-            updatedAt: DateTime(2026, 12, 15, 13, 30),
-          ).copyWith(
-            aInverse: const [0.8, -0.1, -0.1, 0.9],
-            bVector: const [1.25, -0.5],
-            pullCount: 7,
-          );
+      final initial = ArmModelState.initial(
+        slotId: 'home_quick_actions',
+        itemId: 'offers',
+        dimension: 2,
+        updatedAt: DateTime(2026, 12, 15, 13, 30),
+      ).copyWith(
+        aInverse: const [0.8, -0.1, -0.1, 0.9],
+        bVector: const [1.25, -0.5],
+        pullCount: 7,
+      );
 
       final restored = ArmModelState.fromJson(initial.toJson());
       expect(restored, equals(initial));

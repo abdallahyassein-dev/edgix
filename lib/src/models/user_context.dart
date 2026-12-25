@@ -49,15 +49,15 @@ class UserContext {
     this.previousScreen,
     this.sessionDepth = 0,
     this.customFeatures = const <String, double>{},
-  }) : assert(
-         dayOfWeek >= DateTime.monday && dayOfWeek <= DateTime.sunday,
-         'dayOfWeek must be between 1 (Monday) and 7 (Sunday)',
-       ),
-       assert(
-         scrollSpeedPxPerSec >= 0.0,
-         'scrollSpeedPxPerSec must be non-negative',
-       ),
-       assert(sessionDepth >= 0, 'sessionDepth must be non-negative');
+  })  : assert(
+          dayOfWeek >= DateTime.monday && dayOfWeek <= DateTime.sunday,
+          'dayOfWeek must be between 1 (Monday) and 7 (Sunday)',
+        ),
+        assert(
+          scrollSpeedPxPerSec >= 0.0,
+          'scrollSpeedPxPerSec must be non-negative',
+        ),
+        assert(sessionDepth >= 0, 'sessionDepth must be non-negative');
 
   /// Automatically detects temporal and behavioral context on-device.
   ///
@@ -166,9 +166,8 @@ class UserContext {
       dayOfWeek: dayOfWeek ?? this.dayOfWeek,
       isWeekend: isWeekend ?? this.isWeekend,
       scrollSpeedPxPerSec: scrollSpeedPxPerSec ?? this.scrollSpeedPxPerSec,
-      previousScreen: clearPreviousScreen
-          ? null
-          : (previousScreen ?? this.previousScreen),
+      previousScreen:
+          clearPreviousScreen ? null : (previousScreen ?? this.previousScreen),
       sessionDepth: sessionDepth ?? this.sessionDepth,
       customFeatures: customFeatures != null
           ? Map<String, double>.unmodifiable(customFeatures)
@@ -216,17 +215,17 @@ class UserContext {
 
   @override
   int get hashCode => Object.hash(
-    timestamp,
-    timeOfDay,
-    dayOfWeek,
-    isWeekend,
-    scrollSpeedPxPerSec,
-    previousScreen,
-    sessionDepth,
-    Object.hashAllUnordered(
-      customFeatures.entries.map((e) => Object.hash(e.key, e.value)),
-    ),
-  );
+        timestamp,
+        timeOfDay,
+        dayOfWeek,
+        isWeekend,
+        scrollSpeedPxPerSec,
+        previousScreen,
+        sessionDepth,
+        Object.hashAllUnordered(
+          customFeatures.entries.map((e) => Object.hash(e.key, e.value)),
+        ),
+      );
 
   @override
   String toString() {

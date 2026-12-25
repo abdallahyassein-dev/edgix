@@ -19,7 +19,7 @@
 
 | Dimension | Static Layout | Cloud Personalization | **Edgix (On-Device)** |
 |---|---|---|---|
-| **Ranking Latency** | `0 ms` | `150–600 ms` (network round-trip) | **`< 0.1 ms`** (measured avg `0.015 ms`) |
+| **Ranking Latency** | `0 ms` | `150–600 ms` (network round-trip) | **`0.0153 ms` avg** (`0.0300 ms` P95, Apple Silicon) |
 | **Offline / Airplane Mode** | Works | Fails / falls back | **100% offline learning & ranking** |
 | **User Privacy (PII)** | No data sent | Behavioral logs sent to server | **Zero PII, zero outbound network calls** |
 | **Infrastructure Cost** | `$0` | API servers, DBs, ML pipelines | **`$0` server cost** |
@@ -417,7 +417,7 @@ lib/
 
 ## Offline Simulation & Measured Benchmarks
 
-Measured locally on **macOS (Apple Silicon `darwin-arm64`), Dart `3.13.7`**, running the exact simulation scenarios in [`test/core/convergence_simulation_test.dart`](https://github.com/abdallahyassein-dev/edgix/blob/main/test/core/convergence_simulation_test.dart):
+Measured locally on **macOS (Apple Silicon `darwin-arm64`), Dart `3.13.7`** using a synchronous `Stopwatch` wrapping `EdgixEngine.rankSlot` (pure in-memory scoring across `d = 12` features and 6 candidates) in [`test/core/convergence_simulation_test.dart`](https://github.com/abdallahyassein-dev/edgix/blob/main/test/core/convergence_simulation_test.dart):
 
 | Benchmark Scenario | Measured Result |
 |---|---|

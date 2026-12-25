@@ -31,8 +31,8 @@ class LinUcbPolicy implements BanditPolicy {
     this.lambda = 1.0,
     this.gamma = 0.95,
     this.capDiagonalAtPrior = true,
-  }) : _scratchV = Float64List(dimension > 0 ? dimension : 1),
-       _scratchTheta = Float64List(dimension > 0 ? dimension : 1) {
+  })  : _scratchV = Float64List(dimension > 0 ? dimension : 1),
+        _scratchTheta = Float64List(dimension > 0 ? dimension : 1) {
     if (dimension <= 0) {
       throw ArgumentError.value(
         dimension,

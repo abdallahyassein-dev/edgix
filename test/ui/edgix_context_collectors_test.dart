@@ -18,13 +18,15 @@ void main() {
             onGenerateInitialRoutes: (initialRoute) => [
               PageRouteBuilder<void>(
                 settings: RouteSettings(name: initialRoute),
-                pageBuilder: (_, _, _) => Text(initialRoute),
+                pageBuilder: (context, animation, secondaryAnimation) =>
+                    Text(initialRoute),
               ),
             ],
             onGenerateRoute: (settings) {
               return PageRouteBuilder<void>(
                 settings: settings,
-                pageBuilder: (_, _, _) => Text(settings.name ?? ''),
+                pageBuilder: (context, animation, secondaryAnimation) =>
+                    Text(settings.name ?? ''),
               );
             },
           ),
@@ -70,7 +72,8 @@ void main() {
             onGenerateRoute: (settings) {
               return PageRouteBuilder<void>(
                 settings: settings,
-                pageBuilder: (_, _, _) => const Text('Route'),
+                pageBuilder: (context, animation, secondaryAnimation) =>
+                    const Text('Route'),
               );
             },
           ),

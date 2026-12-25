@@ -305,9 +305,8 @@ class _DeliveryDemoScreenState extends State<DeliveryDemoScreen> {
                 EdgixDebugOverlay(
                   engine: _engine,
                   slotId: _categoriesSlotId,
-                  candidateIds: _kCategories
-                      .map((c) => c.id)
-                      .toList(growable: false),
+                  candidateIds:
+                      _kCategories.map((c) => c.id).toList(growable: false),
                   telemetryEvents: widget.telemetryEvents,
                   refreshToken: _visitNumber,
                 ),
@@ -315,9 +314,8 @@ class _DeliveryDemoScreenState extends State<DeliveryDemoScreen> {
                 EdgixDebugOverlay(
                   engine: _engine,
                   slotId: _storesSlotId,
-                  candidateIds: _kStores
-                      .map((s) => s.id)
-                      .toList(growable: false),
+                  candidateIds:
+                      _kStores.map((s) => s.id).toList(growable: false),
                   telemetryEvents: widget.telemetryEvents,
                   refreshToken: _visitNumber,
                 ),
@@ -531,8 +529,8 @@ class _DeliveryDemoScreenState extends State<DeliveryDemoScreen> {
                           setState(() {
                             _selectedCategoryFilter =
                                 _selectedCategoryFilter == cat.id
-                                ? null
-                                : cat.id;
+                                    ? null
+                                    : cat.id;
                           });
                         },
                       ),
@@ -607,9 +605,8 @@ class _TimePill extends StatelessWidget {
             color: selected ? const Color(0xFF0F172A) : Colors.white,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: selected
-                  ? const Color(0xFF0F172A)
-                  : const Color(0xFFE2E8F0),
+              color:
+                  selected ? const Color(0xFF0F172A) : const Color(0xFFE2E8F0),
             ),
           ),
           alignment: Alignment.center,

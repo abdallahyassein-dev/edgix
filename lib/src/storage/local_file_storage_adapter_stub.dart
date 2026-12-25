@@ -53,23 +53,23 @@ class LocalFileStorageAdapter implements StorageAdapter {
 
   /// Returns the current size of the persisted file in bytes.
   Future<int> fileSizeBytes() => throw UnsupportedError(
-    'LocalFileStorageAdapter is not supported on Web.',
-  );
+        'LocalFileStorageAdapter is not supported on Web.',
+      );
 
   @override
   Future<void> initialize() => throw UnsupportedError(
-    'LocalFileStorageAdapter is not supported on Web.',
-  );
+        'LocalFileStorageAdapter is not supported on Web.',
+      );
 
   @override
   Future<void> close() => throw UnsupportedError(
-    'LocalFileStorageAdapter is not supported on Web.',
-  );
+        'LocalFileStorageAdapter is not supported on Web.',
+      );
 
   @override
   Future<void> saveEvent(InteractionEvent event) => throw UnsupportedError(
-    'LocalFileStorageAdapter is not supported on Web.',
-  );
+        'LocalFileStorageAdapter is not supported on Web.',
+      );
 
   @override
   Future<List<InteractionEvent>> getEvents(String slotId, {int? limit}) =>
@@ -79,8 +79,8 @@ class LocalFileStorageAdapter implements StorageAdapter {
 
   @override
   Future<void> saveArmState(ArmModelState state) => throw UnsupportedError(
-    'LocalFileStorageAdapter is not supported on Web.',
-  );
+        'LocalFileStorageAdapter is not supported on Web.',
+      );
 
   @override
   Future<ArmModelState?> getArmState(String slotId, String itemId) =>
@@ -96,21 +96,21 @@ class LocalFileStorageAdapter implements StorageAdapter {
 
   @override
   Future<int> getSessionCount(String slotId) => throw UnsupportedError(
-    'LocalFileStorageAdapter is not supported on Web.',
-  );
+        'LocalFileStorageAdapter is not supported on Web.',
+      );
 
   @override
   Future<int> incrementSessionCount(String slotId) => throw UnsupportedError(
-    'LocalFileStorageAdapter is not supported on Web.',
-  );
+        'LocalFileStorageAdapter is not supported on Web.',
+      );
 
   @override
   Future<void> clearSlot(String slotId) => throw UnsupportedError(
-    'LocalFileStorageAdapter is not supported on Web.',
-  );
+        'LocalFileStorageAdapter is not supported on Web.',
+      );
 
   @override
   Future<void> clearAll() => throw UnsupportedError(
-    'LocalFileStorageAdapter is not supported on Web.',
-  );
+        'LocalFileStorageAdapter is not supported on Web.',
+      );
 }

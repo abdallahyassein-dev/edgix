@@ -194,11 +194,12 @@ void main() {
             initialRoute: '/home',
             pageRouteBuilder:
                 <T>(RouteSettings settings, WidgetBuilder builder) {
-                  return PageRouteBuilder<T>(
-                    settings: settings,
-                    pageBuilder: (context, _, _) => builder(context),
-                  );
-                },
+              return PageRouteBuilder<T>(
+                settings: settings,
+                pageBuilder: (context, animation, secondaryAnimation) =>
+                    builder(context),
+              );
+            },
             routes: {
               '/': (_) => const Text('Root'),
               '/home': (_) => const Text('Home'),

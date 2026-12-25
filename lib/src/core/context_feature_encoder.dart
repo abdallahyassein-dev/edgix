@@ -23,12 +23,13 @@ class ContextFeatureEncoder {
     this.maxSessionDepth = 10,
     this.screenHashBuckets = 4,
     this.customFeatureKeys = const <String>[],
-  }) : assert(
-         maxScrollSpeedPxPerSec > 0.0,
-         'maxScrollSpeedPxPerSec must be positive',
-       ),
-       assert(maxSessionDepth > 0, 'maxSessionDepth must be positive'),
-       assert(screenHashBuckets >= 0, 'screenHashBuckets must be non-negative');
+  })  : assert(
+          maxScrollSpeedPxPerSec > 0.0,
+          'maxScrollSpeedPxPerSec must be positive',
+        ),
+        assert(maxSessionDepth > 0, 'maxSessionDepth must be positive'),
+        assert(
+            screenHashBuckets >= 0, 'screenHashBuckets must be non-negative');
 
   /// Upper bound used to normalize [UserContext.scrollSpeedPxPerSec] into `[0, 1]`.
   final double maxScrollSpeedPxPerSec;
@@ -52,17 +53,17 @@ class ContextFeatureEncoder {
   /// Human-readable labels matching each index of [encode] (useful for
   /// debugging and the Debug Overlay).
   List<String> get featureNames => List<String>.unmodifiable(<String>[
-    'bias',
-    'hour_sin',
-    'hour_cos',
-    'dow_sin',
-    'dow_cos',
-    'is_weekend',
-    'scroll_speed_norm',
-    'session_depth_norm',
-    for (var i = 0; i < screenHashBuckets; i++) 'prev_screen_bucket_$i',
-    for (final key in customFeatureKeys) 'custom_$key',
-  ]);
+        'bias',
+        'hour_sin',
+        'hour_cos',
+        'dow_sin',
+        'dow_cos',
+        'is_weekend',
+        'scroll_speed_norm',
+        'session_depth_norm',
+        for (var i = 0; i < screenHashBuckets; i++) 'prev_screen_bucket_$i',
+        for (final key in customFeatureKeys) 'custom_$key',
+      ]);
 
   /// Encodes [context] into an unmodifiable [Float64List] of length [dimension].
   Float64List encode(UserContext context) {

@@ -11,11 +11,11 @@ class EdgixContextTracker {
   /// Most apps should use the shared [instance] singleton; creating separate
   /// instances is useful for unit testing.
   EdgixContextTracker({double scrollSmoothingFactor = 0.3})
-    : assert(
-        scrollSmoothingFactor > 0.0 && scrollSmoothingFactor <= 1.0,
-        'scrollSmoothingFactor must be in (0.0, 1.0]',
-      ),
-      _scrollSmoothingFactor = scrollSmoothingFactor;
+      : assert(
+          scrollSmoothingFactor > 0.0 && scrollSmoothingFactor <= 1.0,
+          'scrollSmoothingFactor must be in (0.0, 1.0]',
+        ),
+        _scrollSmoothingFactor = scrollSmoothingFactor;
 
   /// Shared default tracker used by [UserContext.autoDetect],
   /// `EdgixNavigationObserver`, and `EdgixScrollTracker`.
@@ -101,8 +101,7 @@ class EdgixContextTracker {
       _scrollSpeedPxPerSec = clamped;
       _hasScrollSample = true;
     } else {
-      _scrollSpeedPxPerSec =
-          (_scrollSmoothingFactor * clamped) +
+      _scrollSpeedPxPerSec = (_scrollSmoothingFactor * clamped) +
           ((1.0 - _scrollSmoothingFactor) * _scrollSpeedPxPerSec);
     }
   }

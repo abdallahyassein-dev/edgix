@@ -242,17 +242,17 @@ class EdgixTelemetryEvent {
 
   @override
   int get hashCode => Object.hash(
-    name,
-    slotId,
-    variant,
-    timestamp,
-    cardId,
-    position,
-    isTop3,
-    dwellTimeMs,
-    latencyMs,
-    candidateCount,
-  );
+        name,
+        slotId,
+        variant,
+        timestamp,
+        cardId,
+        position,
+        isTop3,
+        dwellTimeMs,
+        latencyMs,
+        candidateCount,
+      );
 
   @override
   String toString() => 'EdgixTelemetryEvent($name, ${toAnalyticsMap()})';

@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 void runStorageAdapterContractTests({
   required String name,
   required Future<StorageAdapter> Function({int maxEventsPerSlot})
-  createAdapter,
+      createAdapter,
 }) {
   group('$name (StorageAdapter contract)', () {
     late StorageAdapter adapter;

@@ -23,7 +23,9 @@ void main() {
       expect(MatrixOps.quadraticForm(m, x, 2, out), closeTo(147.0, 1e-12));
     });
 
-    test('throws runtime ArgumentError on mismatched dimensions or non-finite inputs', () {
+    test(
+        'throws runtime ArgumentError on mismatched dimensions or non-finite inputs',
+        () {
       final aInv = Float64List.fromList([1.0, 0.0, 0.0, 1.0]);
       final b = Float64List(2);
       final scratch = Float64List(2);
@@ -152,7 +154,9 @@ void main() {
       },
     );
 
-    test('Discounted LinUCB (gamma=0.95) caps diagonals and preserves symmetry over 500 updates', () {
+    test(
+        'Discounted LinUCB (gamma=0.95) caps diagonals and preserves symmetry over 500 updates',
+        () {
       const d = 12;
       const lambda = 1.0;
       const maxDiag = 1.0 / lambda;

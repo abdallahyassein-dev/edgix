@@ -155,7 +155,9 @@ class _BasicGridScreenState extends State<BasicGridScreen> {
             Text(
               'Session #$_sessionNumber • Tap a card, then press "Next Session" '
               'to see it move up (Wallet stays pinned).',
-              style: Theme.of(context).textTheme.bodyMedium
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
                   ?.copyWith(color: const Color(0xFF475569)),
             ),
             const SizedBox(height: 16),

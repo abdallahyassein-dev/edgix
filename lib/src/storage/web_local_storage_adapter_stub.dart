@@ -55,18 +55,18 @@ class WebLocalStorageAdapter implements StorageAdapter {
 
   @override
   Future<void> initialize() => throw UnsupportedError(
-    'WebLocalStorageAdapter is only supported on Web platforms.',
-  );
+        'WebLocalStorageAdapter is only supported on Web platforms.',
+      );
 
   @override
   Future<void> close() => throw UnsupportedError(
-    'WebLocalStorageAdapter is only supported on Web platforms.',
-  );
+        'WebLocalStorageAdapter is only supported on Web platforms.',
+      );
 
   @override
   Future<void> saveEvent(InteractionEvent event) => throw UnsupportedError(
-    'WebLocalStorageAdapter is only supported on Web platforms.',
-  );
+        'WebLocalStorageAdapter is only supported on Web platforms.',
+      );
 
   @override
   Future<List<InteractionEvent>> getEvents(String slotId, {int? limit}) =>
@@ -76,8 +76,8 @@ class WebLocalStorageAdapter implements StorageAdapter {
 
   @override
   Future<void> saveArmState(ArmModelState state) => throw UnsupportedError(
-    'WebLocalStorageAdapter is only supported on Web platforms.',
-  );
+        'WebLocalStorageAdapter is only supported on Web platforms.',
+      );
 
   @override
   Future<ArmModelState?> getArmState(String slotId, String itemId) =>
@@ -93,21 +93,21 @@ class WebLocalStorageAdapter implements StorageAdapter {
 
   @override
   Future<int> getSessionCount(String slotId) => throw UnsupportedError(
-    'WebLocalStorageAdapter is only supported on Web platforms.',
-  );
+        'WebLocalStorageAdapter is only supported on Web platforms.',
+      );
 
   @override
   Future<int> incrementSessionCount(String slotId) => throw UnsupportedError(
-    'WebLocalStorageAdapter is only supported on Web platforms.',
-  );
+        'WebLocalStorageAdapter is only supported on Web platforms.',
+      );
 
   @override
   Future<void> clearSlot(String slotId) => throw UnsupportedError(
-    'WebLocalStorageAdapter is only supported on Web platforms.',
-  );
+        'WebLocalStorageAdapter is only supported on Web platforms.',
+      );
 
   @override
   Future<void> clearAll() => throw UnsupportedError(
-    'WebLocalStorageAdapter is only supported on Web platforms.',
-  );
+        'WebLocalStorageAdapter is only supported on Web platforms.',
+      );
 }

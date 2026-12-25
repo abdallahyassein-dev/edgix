@@ -26,12 +26,12 @@ class EdgixNavigationObserver extends NavigatorObserver {
     this.onTelemetryEvent,
     this.nowProvider,
     this.fallbackToRuntimeType = false,
-  }) : assert(
-         quickBackThresholdMs > 0,
-         'quickBackThresholdMs must be strictly positive',
-       ),
-       _tracker = tracker ?? EdgixContextTracker.instance,
-       _quickBackDetector = quickBackDetector ?? QuickBackDetector.instance;
+  })  : assert(
+          quickBackThresholdMs > 0,
+          'quickBackThresholdMs must be strictly positive',
+        ),
+        _tracker = tracker ?? EdgixContextTracker.instance,
+        _quickBackDetector = quickBackDetector ?? QuickBackDetector.instance;
 
   final EdgixContextTracker _tracker;
   final QuickBackDetector _quickBackDetector;

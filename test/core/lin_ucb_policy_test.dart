@@ -49,7 +49,9 @@ void main() {
   });
 
   group('LinUcbPolicy exact numerical accuracy', () {
-    test('matches exact closed-form A_inv, theta, and UCB score for d=4, lambda=1.0', () {
+    test(
+        'matches exact closed-form A_inv, theta, and UCB score for d=4, lambda=1.0',
+        () {
       final policy = LinUcbPolicy(
         dimension: 4,
         alpha: 0.5,
@@ -150,7 +152,8 @@ void main() {
       },
     );
 
-    test('Discounted LinUCB (gamma=0.90) adapts quickly when user habits shift', () {
+    test('Discounted LinUCB (gamma=0.90) adapts quickly when user habits shift',
+        () {
       final policy = LinUcbPolicy(
         dimension: 4,
         alpha: 0.2,
@@ -165,12 +168,10 @@ void main() {
         policy.update(itemId: 'new_habit', contextVector: x, reward: 0.0);
       }
       expect(
-        policy
-            .rank(
-              contextVector: x,
-              candidateIds: const ['old_habit', 'new_habit'],
-            )
-            .first,
+        policy.rank(
+          contextVector: x,
+          candidateIds: const ['old_habit', 'new_habit'],
+        ).first,
         'old_habit',
       );
 
@@ -180,12 +181,10 @@ void main() {
         policy.update(itemId: 'new_habit', contextVector: x, reward: 1.0);
       }
       expect(
-        policy
-            .rank(
-              contextVector: x,
-              candidateIds: const ['old_habit', 'new_habit'],
-            )
-            .first,
+        policy.rank(
+          contextVector: x,
+          candidateIds: const ['old_habit', 'new_habit'],
+        ).first,
         'new_habit',
       );
     });

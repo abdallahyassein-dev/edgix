@@ -99,14 +99,14 @@ class InteractionEvent {
 
   @override
   int get hashCode => Object.hash(
-    slotId,
-    itemId,
-    type,
-    timestamp,
-    timeToTapMs,
-    reward,
-    Object.hashAll(contextVector),
-  );
+        slotId,
+        itemId,
+        type,
+        timestamp,
+        timeToTapMs,
+        reward,
+        Object.hashAll(contextVector),
+      );
 
   @override
   String toString() {

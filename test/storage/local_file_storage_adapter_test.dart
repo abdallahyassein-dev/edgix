@@ -29,9 +29,9 @@ void main() {
     name: 'LocalFileStorageAdapter',
     createAdapter: ({int maxEventsPerSlot = 500}) async =>
         LocalFileStorageAdapter(
-          file: nextFile(),
-          maxEventsPerSlot: maxEventsPerSlot,
-        ),
+      file: nextFile(),
+      maxEventsPerSlot: maxEventsPerSlot,
+    ),
   );
 
   group('LocalFileStorageAdapter lifecycle', () {
@@ -65,16 +65,15 @@ void main() {
           reward: 0.95,
           contextVector: List<double>.filled(14, 0.25),
         );
-        final arm =
-            ArmModelState.initial(
-              slotId: 'home_quick_actions',
-              itemId: 'order_coffee',
-              dimension: 14,
-              updatedAt: now,
-            ).copyWith(
-              bVector: List<double>.generate(14, (i) => i * 0.1),
-              pullCount: 5,
-            );
+        final arm = ArmModelState.initial(
+          slotId: 'home_quick_actions',
+          itemId: 'order_coffee',
+          dimension: 14,
+          updatedAt: now,
+        ).copyWith(
+          bVector: List<double>.generate(14, (i) => i * 0.1),
+          pullCount: 5,
+        );
 
         // Session 1: write and close
         final writer = LocalFileStorageAdapter(file: file);
@@ -167,7 +166,9 @@ void main() {
       },
     );
 
-    test('throws FormatException on corrupted JSON when resetOnCorruption is false', () async {
+    test(
+        'throws FormatException on corrupted JSON when resetOnCorruption is false',
+        () async {
       final file = nextFile();
       await file.writeAsString('{corrupted_json_truncated', flush: true);
 

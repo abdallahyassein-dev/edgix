@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('EdgixEngine guardrails & A/B evaluation', () {
-    test('Shadow Warm-Up keeps static order for first N-1 sessions while silently learning', () async {
+    test(
+        'Shadow Warm-Up keeps static order for first N-1 sessions while silently learning',
+        () async {
       final events = <EdgixTelemetryEvent>[];
       final now = DateTime(2026, 12, 18, 9);
       final engine = EdgixEngine(
@@ -61,12 +63,10 @@ void main() {
       expect(order3.first, 'coffee');
 
       // Verify ranking_latency_ms and card_clicked telemetry were emitted
-      final latencyEvents = events
-          .where((e) => e.name == 'ranking_latency_ms')
-          .toList();
-      final clickEvents = events
-          .where((e) => e.name == 'card_clicked')
-          .toList();
+      final latencyEvents =
+          events.where((e) => e.name == 'ranking_latency_ms').toList();
+      final clickEvents =
+          events.where((e) => e.name == 'card_clicked').toList();
       expect(latencyEvents.length, 3);
       expect(latencyEvents.every((e) => e.latencyMs! < 10.0), isTrue);
       expect(clickEvents.length, 1);
@@ -171,7 +171,9 @@ void main() {
       await engine.dispose();
     });
 
-    test('retains learned ranking across simulated app restart via LocalFileStorageAdapter', () async {
+    test(
+        'retains learned ranking across simulated app restart via LocalFileStorageAdapter',
+        () async {
       final tempDir = await Directory.systemTemp.createTemp(
         'adaptive_engine_restart_',
       );

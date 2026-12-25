@@ -110,9 +110,8 @@ class _EdgixDebugOverlayState extends State<EdgixDebugOverlay> {
     final clickEvents = slotEvents
         .where((e) => e.name == EdgixTelemetryEvent.cardClickedEventName)
         .toList(growable: false);
-    final staticClicks = clickEvents
-        .where((e) => e.variant == 'static')
-        .toList(growable: false);
+    final staticClicks =
+        clickEvents.where((e) => e.variant == 'static').toList(growable: false);
     final adaptiveClicks = clickEvents
         .where((e) => e.variant == 'adaptive')
         .toList(growable: false);
@@ -127,7 +126,7 @@ class _EdgixDebugOverlayState extends State<EdgixDebugOverlay> {
     final avgLatencyMs = latencyEvents.isEmpty
         ? 0.0
         : latencyEvents.map((e) => e.latencyMs ?? 0.0).reduce((a, b) => a + b) /
-              latencyEvents.length;
+            latencyEvents.length;
 
     final staticTop3Pct = _top3Percent(staticClicks);
     final adaptiveTop3Pct = _top3Percent(adaptiveClicks);
@@ -169,8 +168,8 @@ class _EdgixDebugOverlayState extends State<EdgixDebugOverlay> {
                       ),
                     ),
                     _Badge(
-                      label: widget.engine.config.mode.variantName
-                          .toUpperCase(),
+                      label:
+                          widget.engine.config.mode.variantName.toUpperCase(),
                       color: widget.engine.config.mode.variantName == 'adaptive'
                           ? const Color(0xFF10B981)
                           : const Color(0xFFF59E0B),
@@ -338,9 +337,8 @@ class _ArmWeightRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final normalized = ((biasWeight + 1.0) / 2.0).clamp(0.05, 1.0);
-    final barColor = biasWeight >= 0.0
-        ? const Color(0xFF38BDF8)
-        : const Color(0xFFF87171);
+    final barColor =
+        biasWeight >= 0.0 ? const Color(0xFF38BDF8) : const Color(0xFFF87171);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),

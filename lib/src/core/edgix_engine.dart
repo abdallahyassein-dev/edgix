@@ -43,13 +43,13 @@ class EdgixEngine {
     DateTime Function()? clock,
     math.Random? random,
     BanditPolicyFactory? policyFactory,
-  }) : _storage = storage ?? InMemoryStorageAdapter(),
-       _clock = clock ?? DateTime.now,
-       _explorer = EpsilonGreedyExplorer(
-         explorationRate: config.explorationRate,
-         random: random,
-       ),
-       _policyFactory = policyFactory ?? _defaultPolicyFactory;
+  })  : _storage = storage ?? InMemoryStorageAdapter(),
+        _clock = clock ?? DateTime.now,
+        _explorer = EpsilonGreedyExplorer(
+          explorationRate: config.explorationRate,
+          random: random,
+        ),
+        _policyFactory = policyFactory ?? _defaultPolicyFactory;
 
   static BanditPolicy _defaultPolicyFactory(int dimension, EdgixConfig config) {
     return LinUcbPolicy(
@@ -160,9 +160,8 @@ class EdgixEngine {
     }
 
     final currentSessionCount = await _storage.getSessionCount(slotId);
-    final effectiveSessionCount = countSession
-        ? currentSessionCount + 1
-        : currentSessionCount;
+    final effectiveSessionCount =
+        countSession ? currentSessionCount + 1 : currentSessionCount;
 
     // Measure pure synchronous on-device inference latency (excluding async
     // storage I/O and Flutter frame-scheduling gaps across awaits).

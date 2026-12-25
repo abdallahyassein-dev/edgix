@@ -14,7 +14,7 @@ class InMemoryStorageAdapter implements StorageAdapter {
   /// [maxEventsPerSlot] caps stored telemetry per slot (oldest events are
   /// evicted first) to keep memory usage bounded.
   InMemoryStorageAdapter({this.maxEventsPerSlot = 500})
-    : assert(maxEventsPerSlot > 0, 'maxEventsPerSlot must be positive');
+      : assert(maxEventsPerSlot > 0, 'maxEventsPerSlot must be positive');
 
   /// Maximum number of [InteractionEvent]s retained per `slotId`.
   final int maxEventsPerSlot;

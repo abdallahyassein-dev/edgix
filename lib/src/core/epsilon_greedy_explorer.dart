@@ -10,7 +10,7 @@ class EpsilonGreedyExplorer {
   ///
   /// Inject a seeded [random] in tests and simulations for full determinism.
   EpsilonGreedyExplorer({this.explorationRate = 0.10, math.Random? random})
-    : _random = random ?? math.Random() {
+      : _random = random ?? math.Random() {
     if (!explorationRate.isFinite ||
         explorationRate < 0.0 ||
         explorationRate > 1.0) {
