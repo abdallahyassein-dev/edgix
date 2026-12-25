@@ -177,6 +177,8 @@ class DeliveryDemoScreen extends StatefulWidget {
     super.key,
     required this.telemetryEvents,
     required this.onTelemetryEvent,
+    this.onOpenQuickstart,
+    this.onOpenAdvancedLab,
   });
 
   /// Shared telemetry event log.
@@ -184,6 +186,12 @@ class DeliveryDemoScreen extends StatefulWidget {
 
   /// Telemetry callback wired to the SDK.
   final EdgixTelemetryCallback onTelemetryEvent;
+
+  /// Optional callback to open the minimal Quickstart Grid demo.
+  final VoidCallback? onOpenQuickstart;
+
+  /// Optional callback to open the Advanced A/B & Debug Lab.
+  final VoidCallback? onOpenAdvancedLab;
 
   @override
   State<DeliveryDemoScreen> createState() => _DeliveryDemoScreenState();
@@ -337,7 +345,7 @@ class _DeliveryDemoScreenState extends State<DeliveryDemoScreen> {
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
         elevation: 0,
-        titleSpacing: 0,
+        titleSpacing: Navigator.of(context).canPop() ? 0 : 16,
         title: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -372,7 +380,7 @@ class _DeliveryDemoScreenState extends State<DeliveryDemoScreen> {
             icon: const Icon(Icons.insights_rounded, color: Color(0xFF0F172A)),
           ),
           Padding(
-            padding: const EdgeInsets.only(right: 12),
+            padding: const EdgeInsets.only(right: 4),
             child: Badge(
               isLabelVisible: _cartCount > 0,
               label: Text('$_cartCount'),
@@ -383,6 +391,32 @@ class _DeliveryDemoScreenState extends State<DeliveryDemoScreen> {
               ),
             ),
           ),
+          if (widget.onOpenQuickstart != null ||
+              widget.onOpenAdvancedLab != null)
+            PopupMenuButton<String>(
+              tooltip: 'More Demos',
+              icon:
+                  const Icon(Icons.more_vert_rounded, color: Color(0xFF0F172A)),
+              onSelected: (value) {
+                if (value == 'quickstart') {
+                  widget.onOpenQuickstart?.call();
+                } else if (value == 'advanced') {
+                  widget.onOpenAdvancedLab?.call();
+                }
+              },
+              itemBuilder: (_) => [
+                if (widget.onOpenQuickstart != null)
+                  const PopupMenuItem<String>(
+                    value: 'quickstart',
+                    child: Text('Quickstart 2×2 Grid'),
+                  ),
+                if (widget.onOpenAdvancedLab != null)
+                  const PopupMenuItem<String>(
+                    value: 'advanced',
+                    child: Text('Advanced Lab (A/B & Debug)'),
+                  ),
+              ],
+            ),
         ],
       ),
       body: EdgixScrollTracker(

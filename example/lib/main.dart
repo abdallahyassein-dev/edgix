@@ -46,13 +46,45 @@ class _EdgixDemoAppState extends State<EdgixDemoApp> {
         useMaterial3: true,
         scaffoldBackgroundColor: const Color(0xFFF8FAFC),
       ),
-      home: BasicGridScreen(
-        telemetryEvents: _telemetryEvents,
-        onTelemetryEvent: (event) {
-          if (mounted) {
-            setState(() => _telemetryEvents.add(event));
-          }
-        },
+      home: Builder(
+        builder: (homeContext) => DeliveryDemoScreen(
+          telemetryEvents: _telemetryEvents,
+          onTelemetryEvent: (event) {
+            if (mounted) {
+              setState(() => _telemetryEvents.add(event));
+            }
+          },
+          onOpenQuickstart: () {
+            Navigator.of(homeContext).push<void>(
+              MaterialPageRoute<void>(
+                settings: const RouteSettings(name: '/quickstart'),
+                builder: (_) => BasicGridScreen(
+                  telemetryEvents: _telemetryEvents,
+                  onTelemetryEvent: (event) {
+                    if (mounted) {
+                      setState(() => _telemetryEvents.add(event));
+                    }
+                  },
+                ),
+              ),
+            );
+          },
+          onOpenAdvancedLab: () {
+            Navigator.of(homeContext).push<void>(
+              MaterialPageRoute<void>(
+                settings: const RouteSettings(name: '/advanced'),
+                builder: (_) => AdvancedDemoScreen(
+                  telemetryEvents: _telemetryEvents,
+                  onTelemetryEvent: (event) {
+                    if (mounted) {
+                      setState(() => _telemetryEvents.add(event));
+                    }
+                  },
+                ),
+              ),
+            );
+          },
+        ),
       ),
     );
   }
