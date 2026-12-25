@@ -321,7 +321,13 @@ Future<void> main() async {
 
 ---
 
-## Running the Example Demo App
+## Try the Live Demo (Web & Local)
+
+Try all 3 interactive screens directly in your browser — no install needed:
+
+👉 **Live Interactive Web Demo:** https://abdallahyassein-dev.github.io/edgix/
+
+Or run it locally on mobile/desktop:
 
 ```bash
 git clone https://github.com/abdallahyassein-dev/edgix.git
@@ -330,10 +336,10 @@ flutter pub get
 flutter run
 ```
 
-**What to try in the demo app (see `example/README.md` for full walkthrough):**
-1. **Quickstart Grid:** Tap **Coffee** in the 2×2 grid, notice no mid-session shift, then tap **Next Session** to watch **Coffee** promote beside pinned **Wallet**.
-2. **Delivery App:** Tap **Delivery App** in the AppBar to see two independent `EdgixSlot`s (Categories + Stores with a pinned Sponsored partner), add items to cart, trigger `quick_back`, and inspect the live Insights bottom sheet.
-3. **Advanced Lab:** Tap **Advanced Lab** to switch Morning/Midday/Evening personas, tap **Train +5 Sessions**, compare `Adaptive (LinUCB)` vs. `Static Control` in `EdgixDebugOverlay`, and toggle **Airplane Mode** to verify 100% offline learning.
+**What to try in the live demo (see `example/README.md` for full walkthrough):**
+1. **Delivery App (Default Screen):** Opens directly to two independent `EdgixSlot`s (Categories + Stores with a pinned Sponsored partner). Tap **Coffee** at **8:30 AM**, switch to **9:00 PM** and tap **Sweets**, hit **Re-Open App (Next Visit)** to watch context-aware reordering, trigger `quick_back`, and inspect the live Insights sheet.
+2. **Quickstart 2×2 Grid (`⋮` menu → Quickstart 2×2 Grid):** Tap **Coffee**, notice no mid-session shift, then tap **Next Session** to watch **Coffee** promote beside pinned **Wallet**.
+3. **Advanced Lab (`⋮` menu → Advanced Lab):** Switch Morning/Midday/Evening personas, tap **Train +5 Sessions**, compare `Adaptive (LinUCB)` vs. `Static Control` in `EdgixDebugOverlay`, and toggle **Airplane Mode** to verify 100% offline learning.
 
 ---
 
