@@ -81,7 +81,7 @@ Or add it directly to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  edgix: ^0.1.3
+  edgix: ^0.1.4
 ```
 
 Import the package:

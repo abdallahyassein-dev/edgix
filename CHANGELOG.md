@@ -1,3 +1,7 @@
+## 0.1.4
+
+- **Example App & Live Demo:** Set the realistic Delivery App as the default landing screen in `example/` (with AppBar menu access to Quickstart Grid and Advanced Lab) and updated `README.md` with the live interactive Web demo walkthrough.
+
 ## 0.1.3
 
 - **Live Web Demo Deployment:** Added GitHub Pages workflow (`.github/workflows/deploy-demo.yml`) to deploy the interactive Flutter Web demo automatically.
