@@ -1,18 +1,19 @@
 name: edgix
 description: >-
-  On-device, privacy-first adaptive UX engine for Flutter powered by Discounted
-  LinUCB contextual bandits. Reorders UI dynamically with zero server cost.
-version: 0.1.2
+  On-device UI personalization and recommendation engine for Flutter.
+  Dynamically reorders adaptive UI cards offline with zero dependencies and zero
+  PII.
+version: 0.1.3
 homepage: https://github.com/abdallahyassein-dev/edgix
 repository: https://github.com/abdallahyassein-dev/edgix
 issue_tracker: https://github.com/abdallahyassein-dev/edgix/issues
 
 topics:
   - adaptive-ui
-  - contextual-bandit
-  - linucb
-  - on-device
   - personalization
+  - recommendation
+  - on-device
+  - machine-learning
 
 environment:
   sdk: ^3.5.0

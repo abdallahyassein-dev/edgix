@@ -1,3 +1,8 @@
+## 0.1.3
+
+- **Live Web Demo Deployment:** Added GitHub Pages workflow (`.github/workflows/deploy-demo.yml`) to deploy the interactive Flutter Web demo automatically.
+- **pub.dev README & Discoverability:** Reorganized `README.md` to open with a one-sentence summary, demo GIF, live web demo link, and 10-line quickstart snippet; removed raw Mermaid/LaTeX syntax that does not render on `pub.dev`; updated `pubspec.yaml` description and search `topics` (`adaptive-ui`, `personalization`, `recommendation`, `on-device`, `machine-learning`).
+
 ## 0.1.2
 
 - **Broader SDK Compatibility:** Lowered minimum SDK constraint from `^3.13.7` to `sdk: ^3.5.0` / `flutter: ">=3.24.0"` (and `flutter_lints: ">=5.0.0 <7.0.0"`) so projects on Flutter 3.24+ can install `edgix` cleanly.

@@ -1,9 +1,10 @@
 # edgix
 
-**On-device, privacy-first Adaptive UX Engine for Flutter powered by Discounted LinUCB contextual bandits.**
+On-device UI personalization and recommendation engine for Flutter — dynamically reorders home cards, quick actions, and categories locally in `0.015 ms` with zero servers, zero external dependencies, and zero PII.
 
 [![pub package](https://img.shields.io/pub/v/edgix.svg)](https://pub.dev/packages/edgix)
 [![CI](https://github.com/abdallahyassein-dev/edgix/actions/workflows/ci.yml/badge.svg)](https://github.com/abdallahyassein-dev/edgix/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/demo-try%20live%20on%20web-ff5a00.svg)](https://abdallahyassein-dev.github.io/edgix/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/abdallahyassein-dev/edgix/blob/main/LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero%20external-brightgreen.svg)](https://pub.dev/packages/edgix)
 
@@ -11,7 +12,25 @@
   <img src="https://raw.githubusercontent.com/abdallahyassein-dev/edgix/main/doc/assets/edgix_demo.gif" alt="Edgix on-device adaptive UI demo" width="300" />
 </p>
 
-**Edgix** dynamically ranks home-screen cards, quick actions, categories, and shortcuts **directly on the user's device**—with zero servers, zero GPUs, zero external runtime dependencies, and zero PII leaving the phone.
+<p align="center">
+  <a href="https://abdallahyassein-dev.github.io/edgix/"><strong>Try the Live Interactive Web Demo</strong></a>
+  &nbsp;•&nbsp;
+  <a href="https://youtube.com/shorts/YwZPFOUU11M">Watch 60s Video</a>
+</p>
+
+```dart
+EdgixSlot(
+  slotId: 'home_quick_actions',
+  context: UserContext.autoDetect(),
+  engine: engine,
+  pinnedIds: const ['wallet'], // Never moves from index 0
+  candidates: const [
+    EdgixItem(id: 'wallet', widget: WalletCard()),
+    EdgixItem(id: 'coffee', widget: CoffeeCard()),
+    EdgixItem(id: 'offers', widget: OffersCard()),
+  ],
+)
+```
 
 ---
 
@@ -31,30 +50,17 @@
 ## How It Works (in 30 Seconds)
 
 1. **Extract Context:** `UserContext.autoDetect()` captures local temporal & behavioral signals (cyclical hour & day of week, weekend flag, scroll speed, session depth, and hashed previous screen) into a compact 12-element `Float64List`.
-2. **Score Locally:** `LinUcbPolicy` computes UCB scores ($\theta^T x + \alpha \sqrt{\max(0, x^T A^{-1} x)}$) using zero-allocation `Float64List` math.
+2. **Score Locally:** `LinUcbPolicy` computes UCB scores (`θᵀx + α·√max(0, xᵀA⁻¹x)`) using zero-allocation `Float64List` math.
 3. **Render Safely:** `EdgixSlot` locks the ranked order once at screen/session open (**No Mid-Session Layout Shift**) while respecting `pinnedIds` and Shadow Warm-Up.
-4. **Learn On-Device:** Passive Auto-Telemetry captures `Time-to-Tap`, bypassed ignores, and `quick_back` (`<= 3000ms` return) to apply an $O(d^2)$ Discounted Sherman-Morrison update locally.
-5. **Adapt Next Session:** Updated arm matrices persist locally via `LocalFileStorageAdapter` so the next screen open immediately reflects what the user prefers at that time of day.
-
-```mermaid
-flowchart LR
-  A["Screen Opens"] --> B["UserContext.autoDetect()"]
-  B --> C["ContextFeatureEncoder\n12-dim Float64List"]
-  C --> D["EdgixEngine.rankSlot()\nDiscounted LinUCB + Guardrails"]
-  D --> E["EdgixSlot Renders\nOrder Locked for Session"]
-  E --> F["Auto-Telemetry\nTap / Ignore / Quick-Back"]
-  F --> G["RewardCalculator\n+1.0 / -0.15 / -0.50"]
-  G --> H["MatrixOps\nO(d^2) Discounted Sherman-Morrison"]
-  H --> I["StorageAdapter\nAtomic Local Persistence"]
-  I --> D
-```
+4. **Learn On-Device:** Passive Auto-Telemetry captures `Time-to-Tap`, bypassed ignores, and `quick_back` (`<= 3000ms` return) to apply an `O(d²)` Discounted Sherman-Morrison update locally.
+5. **Adapt Next Session:** Updated arm matrices persist locally (`LocalFileStorageAdapter` on native, `WebLocalStorageAdapter` on Web/Wasm) so the next screen open immediately reflects what the user prefers at that time of day.
 
 ---
 
 ## Key Features
 
 - **Discounted LinUCB (`LinUcbPolicy`):** Learns context-dependent preferences (e.g., morning coffee vs. evening offers) and adapts to shifting user habits via configurable `discountGamma` (default `0.95`) with diagonal capping (`<= 1 / lambda`) to prevent numerical explosion.
-- **Zero-Allocation `Float64List` Math (`MatrixOps`):** Flat 1D row-major `Float64List` buffers with pre-allocated scratch vectors (`_scratchV`, `_scratchTheta`), $O(d^2)$ in-place Sherman-Morrison updates, upper-triangle symmetry preservation, and strict runtime `NaN`/`Infinity`/dimension guards.
+- **Zero-Allocation `Float64List` Math (`MatrixOps`):** Flat 1D row-major `Float64List` buffers with pre-allocated scratch vectors (`_scratchV`, `_scratchTheta`), `O(d²)` in-place Sherman-Morrison updates, upper-triangle symmetry preservation, and strict runtime `NaN`/`Infinity`/dimension guards.
 - **Pure Dart Core (`package:edgix/edgix_core.dart`):** Zero `package:flutter` imports in `core/`, `math/`, `models/`, and `storage/`, with injectable `clock` and `Random` so 1,000-session offline simulations run in milliseconds.
 - **Future-Proof UI (`widgets.dart` only):** `EdgixSlot`, `EdgixDebugOverlay`, `EdgixNavigationObserver`, and `EdgixScrollTracker` import only `package:flutter/widgets.dart`—zero `material.dart` or `cupertino.dart` coupling.
 - **Production UX Guardrails:** Strict **No Mid-Session Layout Shift**, `pinnedIds` (for wallet balances or sponsored slots), Shadow Warm-Up (`minSessionsBeforeReorder`), optional Warm Priors (`initialBiasPrior`), and UX-safe single-swap `EpsilonGreedyExplorer` (`10%`).
@@ -75,7 +81,7 @@ Or add it directly to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  edgix: ^0.1.2
+  edgix: ^0.1.3
 ```
 
 Import the package:
@@ -272,7 +278,7 @@ await _engine.recordQuickBack(
 
 ### E. Debug Overlay & Live Inspection
 
-Wrap or display `EdgixDebugOverlay` in debug builds (`kDebugMode`) to inspect session counts, Shadow Warm-Up status, `Avg Latency`, `Top-3 (Static)` vs. `Top-3 (Adaptive)`, `Quick-Backs`, and learned arm bias weights ($\theta[0]$):
+Wrap or display `EdgixDebugOverlay` in debug builds (`kDebugMode`) to inspect session counts, Shadow Warm-Up status, `Avg Latency`, `Top-3 (Static)` vs. `Top-3 (Adaptive)`, `Quick-Backs`, and learned arm bias weights (`θ[0]`):
 
 ```dart
 EdgixDebugOverlay(
@@ -378,8 +384,8 @@ lib/
 |---|---|---|---|
 | `mode` | `EdgixMode` | `EdgixMode.adaptive` | `adaptive` (reorders) or `staticControl` (untouched order + identical telemetry). |
 | `explorationRate` | `double` | `0.10` | Probability (`0.0..1.0`) of a gentle single-card exploration swap. |
-| `linUcbAlpha` | `double` | `0.5` | UCB exploration-exploitation trade-off weight ($\alpha \ge 0$). |
-| `linUcbLambda` | `double` | `1.0` | Ridge regularization prior ($\lambda > 0$, initializes $A^{-1} = \frac{1}{\lambda} I_d$). |
+| `linUcbAlpha` | `double` | `0.5` | UCB exploration-exploitation trade-off weight (`α >= 0`). |
+| `linUcbLambda` | `double` | `1.0` | Ridge regularization prior (`λ > 0`, initializes `A⁻¹ = (1/λ)·I`). |
 | `discountGamma` | `double` | `0.95` | Discounted LinUCB forgetting factor (`0.0 < gamma <= 1.0`). Set `1.0` to disable. |
 | `minSessionsBeforeReorder` | `int` | `3` | Shadow Warm-Up sessions keeping default order while learning silently. |
 | `quickBackThresholdMs` | `int` | `3000` | Max dwell time (ms) after tap for a return pop to count as `quick_back`. |
@@ -407,7 +413,7 @@ lib/
 
 ## Local Storage, Reset & Privacy
 
-- **What is stored locally:** Only per-slot interaction history (capped by `maxEventsPerSlot`, default `500`), session counters, and fixed-size per-arm LinUCB matrices ($A^{-1}$ and $b$: ~2 KB per item regardless of app lifetime).
+- **What is stored locally:** Only per-slot interaction history (capped by `maxEventsPerSlot`, default `500`), session counters, and fixed-size per-arm LinUCB matrices (`A⁻¹` and `b`: ~2 KB per item regardless of app lifetime).
 - **Zero PII & zero network calls:** `edgix` makes zero HTTP/socket calls and never stores or logs raw user IDs. `EdgixNavigationObserver` strips URL query parameters (`?...`) and fragments (`#...`) automatically.
 - **User Logout / Reset:** Call `await engine.resetAll()` on user logout (or `await engine.resetSlot('home_quick_actions')` for a single slot) to wipe local state cleanly.
 - **Web & Wasm Persistence (`WebLocalStorageAdapter`):** On Flutter Web (both JS and WebAssembly), pass `storage: WebLocalStorageAdapter()` to `EdgixEngine` to persist learned state across page reloads in `window.localStorage` with zero external dependencies (falls back gracefully in Private Mode / quota limits).
